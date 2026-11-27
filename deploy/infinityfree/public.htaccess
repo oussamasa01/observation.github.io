@@ -1,0 +1,18 @@
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+    Options -MultiViews -Indexes
+    RewriteEngine On
+
+    # Les requêtes API passent au front controller Laravel.
+    # Ici le préfixe /public/ est déjà retiré par le .htaccess racine.
+    RewriteRule ^api/ index.php [L]
+
+    # Fichiers réels : assets Vite, index.html React, favicon, logo, etc.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Fallback SPA : toutes les autres routes sont gérées par React Router.
+    RewriteRule ^ index.html [L]
+</IfModule>

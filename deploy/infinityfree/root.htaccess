@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Les fichiers publics (photos, logo) sont servis depuis storage/app/public.
+# Cette règle doit rester AVANT le rewrite global vers /public/.
+RewriteRule ^storage/(.*)$ /storage/app/public/$1 [END]
+
+# InfinityFree ne permet pas de changer le document root : on fait un "faux" docroot.
+RewriteRule (.*) /public/$1 [L]

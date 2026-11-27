@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build exports
+frontend/dist/
+dist-infinityfree/
+
+# Secrets and local database
+.env
+.env.*
+!.env.example
+.data/
+
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+frontend/.env
+frontend/.env.*
+!frontend/.env.production.example
+
+deploy/infinityfree/.env
+!deploy/infinityfree/.env.example
+
+# Laravel caches/logs
+backend/storage/framework/cache/data/
+backend/storage/framework/sessions/
+backend/storage/framework/views/
+backend/storage/logs/
+backend/bootstrap/cache/*.php
+.phpunit.result.cache
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
